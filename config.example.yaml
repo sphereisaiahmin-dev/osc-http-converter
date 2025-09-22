@@ -1,0 +1,68 @@
+# Example configuration for the OSC to HTTP converter.
+# Copy this file to config.yaml and update the VLC connection details as needed.
+
+osc:
+  listen_address: ":9000"
+
+http:
+  base_url: "http://127.0.0.1:8080"
+  username: ""
+  password: ""
+  timeout: 5s
+
+logging:
+  destination: console
+  # file_path: "./logs/osc_bridge.txt"
+  # database_path: "./logs/osc_bridge.db"
+
+routes:
+  - address: "/vlc/play"
+    description: "Resume playback"
+    path: "/requests/status.json"
+    query:
+      command: "pl_play"
+
+  - address: "/vlc/pause"
+    description: "Toggle pause"
+    path: "/requests/status.json"
+    query:
+      command: "pl_pause"
+
+  - address: "/vlc/stop"
+    description: "Stop playback"
+    path: "/requests/status.json"
+    query:
+      command: "pl_stop"
+
+  - address: "/vlc/next"
+    description: "Play next item in the playlist"
+    path: "/requests/status.json"
+    query:
+      command: "pl_next"
+
+  - address: "/vlc/previous"
+    description: "Play previous item in the playlist"
+    path: "/requests/status.json"
+    query:
+      command: "pl_previous"
+
+  - address: "/vlc/volume"
+    description: "Set the volume to the OSC argument (0-512)"
+    path: "/requests/status.json"
+    query:
+      command: "volume"
+      val: "{0}"
+
+  - address: "/vlc/seek"
+    description: "Seek using VLC's val syntax (e.g. +10s, -5s, 50%)"
+    path: "/requests/status.json"
+    query:
+      command: "seek"
+      val: "{0}"
+
+  - address: "/vlc/open"
+    description: "Open the provided URL in VLC"
+    path: "/requests/status.json"
+    query:
+      command: "in_enqueue"
+      input: "{0}"
